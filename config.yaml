@@ -1,0 +1,17 @@
+server:
+  port: 8080
+
+websocket:
+  heartbeat_interval: 30
+  heartbeat_timeout: 90
+
+pair:
+  code_length: 6
+  expire_seconds: 300
+
+buffer:
+  max_size: 200
+  message_ttl_seconds: 3600
+
+db:
+  path: ./data/hcode.db

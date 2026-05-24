@@ -1,0 +1,7 @@
+.git
+.idea
+hcode-server.exe
+*.md
+Dockerfile
+docker-compose.yml
+.dockerignore

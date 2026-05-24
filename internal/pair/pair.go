@@ -55,6 +55,8 @@ func (pm *PairManager) ValidateCode(phoneID, code string) (desktopID string, ok 
 		delete(pm.expires, code)
 		return "", false
 	}
+	// 每次验证成功刷新过期时间
+	pm.expires[code] = time.Now().Add(time.Duration(pm.expireSecs) * time.Second)
 	return desktopID, true
 }
 
@@ -80,8 +82,11 @@ func randomDigits(n int) string {
 }
 
 func FormatCode(code string) string {
-	if len(code) != 6 {
-		return code
+	if len(code) == 6 {
+		return fmt.Sprintf("%s %s", code[:3], code[3:])
 	}
-	return fmt.Sprintf("%s %s", code[:3], code[3:])
+	if len(code) == 4 {
+		return fmt.Sprintf("%s %s", code[:2], code[2:])
+	}
+	return code
 }
